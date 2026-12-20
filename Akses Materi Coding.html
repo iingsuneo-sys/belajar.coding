@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Coding untuk Pemula — Akses Materi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F1;
+    --surface:#FFFFFF;
+    --surface-2:#F1ECE1;
+    --line:#E4DDCE;
+    --ink:#22261F;
+    --ink-dim:#6E7263;
+    --green:#3E6B4F;
+    --green-soft:#DCE9DF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181A16;
+      --surface:#1F2219;
+      --surface-2:#262A20;
+      --line:#343A2C;
+      --ink:#EDEFE7;
+      --ink-dim:#9AA391;
+      --green:#8FBF9A;
+      --green-soft:#2A3A2C;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181A16;--surface:#1F2219;--surface-2:#262A20;--line:#343A2C;
+    --ink:#EDEFE7;--ink-dim:#9AA391;--green:#8FBF9A;--green-soft:#2A3A2C;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    display:flex;
+    min-height:100vh;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .card{
+    max-width:560px;
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:44px 40px;
+  }
+
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--green);
+    margin:0 0 14px;
+  }
+
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:clamp(26px,4vw,32px);
+    line-height:1.2;
+    margin:0 0 14px;
+  }
+
+  p.lede{
+    color:var(--ink-dim);
+    font-size:15.5px;
+    margin:0 0 28px;
+  }
+
+  ul.topics{
+    list-style:none;
+    margin:0 0 32px;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  ul.topics li{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-size:14px;
+    color:var(--ink);
+  }
+  ul.topics .n{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--ink-dim);
+    width:16px;
+    flex:none;
+  }
+
+  .cta{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:var(--green);
+    color:var(--surface);
+    font-family:'Source Serif 4',serif;
+    font-weight:600;
+    font-size:16px;
+    padding:16px 20px;
+    border-radius:12px;
+    border:none;
+    width:100%;
+    cursor:pointer;
+  }
+  .cta:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+
+  .fine{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    margin-top:14px;
+  }
+
+  .redirect-note{
+    display:none;
+    margin-top:20px;
+    background:var(--green-soft);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    text-align:center;
+  }
+  .redirect-note.show{display:block;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <p class="kicker">MATERI CODING · TINGKAT PEMULA</p>
+  <h1>Belajar coding dari nol, langkah demi langkah</h1>
+  <p class="lede">Materi ini mencakup dasar-dasar coding pakai Python, dari nol sampai bisa membuat program kecil sendiri.</p>
+
+  <ul class="topics">
+    <li><span class="n">1</span> Apa itu coding?</li>
+    <li><span class="n">2</span> Variabel &amp; tipe data</li>
+    <li><span class="n">3</span> Input &amp; output</li>
+    <li><span class="n">4</span> Percabangan (if/else)</li>
+    <li><span class="n">5</span> Perulangan (loop)</li>
+    <li><span class="n">6</span> Fungsi</li>
+    <li><span class="n">7</span> Latihan gabungan</li>
+  </ul>
+
+  <a href="https://claude.ai/artifact/FKx3FMPwuobJeoQZDerXCV" id="materiLink" class="cta">Buka materi lengkap</a>
+  <p class="fine">Materi lengkap bisa diakses setelah daftar jadi murid.</p>
+
+  <div class="redirect-note" id="redirectNote">Mengarahkan ke halaman pendaftaran murid…</div>
+</div>
+
+<script>
+  document.getElementById('materiLink').addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('redirectNote').classList.add('show');
+    setTimeout(function(){
+      window.location.href = 'https://claude.ai/artifact/FKx3FMPwuobJeoQZDerXCV';
+    }, 700);
+  });
+</script>
+
+</body>
+</html>
